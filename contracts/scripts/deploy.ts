@@ -15,6 +15,12 @@ async function main() {
   const marketAddress = await predictionMarket.getAddress();
   console.log("PredictionMarket:", marketAddress);
 
+  const WorldCupBetting = await ethers.getContractFactory("WorldCupBetting");
+  const worldCupBetting = await WorldCupBetting.deploy(repAddress);
+  await worldCupBetting.waitForDeployment();
+  const wcbAddress = await worldCupBetting.getAddress();
+  console.log("WorldCupBetting:", wcbAddress);
+
   await reputationSystem.setPredictionMarket(marketAddress);
   console.log("Connected contracts");
 
